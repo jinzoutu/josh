@@ -324,7 +324,8 @@ test("desktop bridge exposes auto-update state", async () => {
 
     const updates = await window.evaluate(() => window.joshUpdates.read());
 
-    expect(updates.currentVersion).toBe("0.1.6");
+    const { version } = JSON.parse(await fs.readFile(path.join(process.cwd(), "package.json"), "utf8"));
+    expect(updates.currentVersion).toBe(version);
     expect(updates.repo).toBe("jinzoutu/josh");
     expect(updates.status).toBe("development");
     expect(updates.canCheck).toBe(false);
