@@ -20,7 +20,7 @@ const pty = require("node-pty");
 
 const isDev = !app.isPackaged;
 const APP_NAME = isDev ? "JOSH Dev" : "JOSH";
-const DEFAULT_UPDATE_REPOSITORY = "vinzeny/josh";
+const DEFAULT_UPDATE_REPOSITORY = "jinzoutu/josh";
 const APP_STORAGE_DIR = path.join(os.homedir(), ".josh");
 const SETTINGS_PATH = path.join(os.homedir(), ".claude", "settings.json");
 const CODEX_CONFIG_PATH = path.join(os.homedir(), ".codex", "config.toml");

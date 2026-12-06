@@ -36,7 +36,7 @@ function installMockApi(page, options = {}) {
       available: false,
       downloaded: false,
       currentVersion: "0.1.4",
-      repo: "vinzeny/josh",
+      repo: "jinzoutu/josh",
       status: "development",
       releaseName: "",
       releaseDate: "",
@@ -416,7 +416,7 @@ test("can open settings and show file paths", async ({ page }) => {
   await expect(settingsPage.getByText("模型配置")).toBeVisible();
   await expect(settingsPage.locator(".preset-row").first()).toContainText("Official");
   await expect(settingsPage.getByText("0.1.4")).toBeVisible();
-  await expect(settingsPage.getByText("vinzeny/josh")).toBeVisible();
+  await expect(settingsPage.getByText("jinzoutu/josh")).toBeVisible();
   await expect(settingsPage.getByRole("button", { name: "检查新版本" })).toBeDisabled();
   await expect(settingsPage.getByText("/Users/test/.josh/presets.json")).toBeVisible();
   await expect(settingsPage.getByText("/Users/test/.josh/backups")).toBeVisible();
@@ -513,7 +513,7 @@ test("settings shows update action when a downloaded release is ready", async ({
         available: true,
         downloaded: true,
         currentVersion: "0.1.4",
-        repo: "vinzeny/josh",
+        repo: "jinzoutu/josh",
         status: "downloaded",
         releaseName: "v0.2.0",
         releaseDate: "",

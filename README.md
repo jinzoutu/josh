@@ -13,6 +13,7 @@ JOSH is a small desktop switcher for Claude Code model presets. It manages reusa
   - `x64` for Intel Macs
 - Open JOSH and choose a preset
 - If JOSH says Claude Code is not installed, install Claude Code and launch it once first
+- Builds are not code-signed yet. On first launch, macOS may block the app: right-click JOSH in Finder and choose **Open**, or allow it in **System Settings > Privacy & Security**
 
 ## What It Does
 
@@ -20,12 +21,15 @@ JOSH is a small desktop switcher for Claude Code model presets. It manages reusa
 - Switch the active Claude Code model with one click
 - Keep a built-in `Official` preset so you can return to an empty `env`
 - Preserve the rest of `settings.json`; only `env` is replaced
+- Also switch the Codex CLI model and reasoning effort in `~/.codex/config.toml`
+- Built-in terminal panel: open several local terminals grouped by project folder, in single, split, stacked or grid layouts, so you can restart Claude Code right after switching
 - Show an install warning when Claude Code is not installed yet
 - Support both Chinese and English UI
 
 ## Storage
 
 - Claude Code config: `~/.claude/settings.json`
+- Codex config: `~/.codex/config.toml`
 - Preset store: `~/.josh/presets.json`
 - Backup directory: `~/.josh/backups`
 
