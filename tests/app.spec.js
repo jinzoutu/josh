@@ -283,7 +283,7 @@ test("can save a custom env preset from the add dialog and refresh the list", as
   const settingsPage = page.locator(".settings-page");
 
   await expect(page.locator(".preset-row").first()).toContainText("Official");
-  await expect(page.getByText("未设置")).toBeVisible();
+  await expect(page.getByText("官方模型")).toBeVisible();
 
   await settingsPage.getByRole("button", { name: "新增" }).click();
 
@@ -308,7 +308,7 @@ test("can save a custom env preset from the add dialog and refresh the list", as
 test("shows local terminal workspace with switcher, output, and project directory", async ({ page }) => {
   await expect(page.getByText("JOSH", { exact: true })).toBeVisible();
   await expect(page.locator(".terminal-row")).toHaveCount(1);
-  await expect(page.getByRole("main").getByText("/Users/test", { exact: true })).toBeVisible();
+  await expect(page.locator(".folder-row").filter({ hasText: "test" })).toBeVisible();
   await expect(page.locator(".xterm")).toBeVisible();
   await page.locator(".xterm").click();
   await page.keyboard.type("pwd");
@@ -318,7 +318,9 @@ test("shows local terminal workspace with switcher, output, and project director
   await page.getByRole("button", { name: "在 test 中添加" }).click();
   await expect(page.locator(".terminal-row")).toHaveCount(2);
 
-  await page.getByRole("main").getByRole("textbox", { name: "重命名 Terminal 2" }).fill("API");
+  await page.getByRole("button", { name: "重命名 Terminal 2" }).click();
+  await page.getByRole("textbox", { name: "重命名 Terminal 2" }).fill("API");
+  await page.keyboard.press("Enter");
   await expect(page.locator(".terminal-row").nth(1)).toContainText("API");
   await expect(page.locator(".terminal-row").locator("input")).toHaveCount(0);
 });
@@ -349,18 +351,20 @@ test("sidebar terminal rows switch back from settings without editing names", as
 test("can select a folder and manage terminals inside it", async ({ page }) => {
   await page.getByRole("button", { name: "选择文件夹" }).click();
 
-  await expect(page.locator(".folder-row").filter({ hasText: "project" })).toBeVisible();
-  await expect(page.getByRole("main").getByText("/Users/test/project", { exact: true })).toBeVisible();
-  await expect(page.getByRole("main").getByText("这个文件夹还没有 Terminal。")).toBeVisible();
+  const projectFolder = page.locator(".folder-row").filter({ hasText: "project" });
+  await expect(projectFolder).toBeVisible();
+  await expect(projectFolder.getByText("这个文件夹还没有 Terminal。")).toBeVisible();
 
   await page.getByRole("button", { name: "在 project 中添加" }).click();
   await expect(page.locator(".terminal-row")).toHaveCount(2);
-  await expect(page.getByRole("main").getByText("/Users/test/project", { exact: true })).toBeVisible();
+  await expect(projectFolder.locator(".terminal-row")).toHaveCount(1);
 
-  await page.getByRole("main").getByRole("textbox", { name: "重命名 Terminal 2" }).fill("Worker");
+  await page.getByRole("button", { name: "重命名 Terminal 2" }).click();
+  await page.getByRole("textbox", { name: "重命名 Terminal 2" }).fill("Worker");
+  await page.keyboard.press("Enter");
   await expect(page.locator(".folder-row").filter({ hasText: "project" })).toContainText("Worker");
 
-  await page.getByRole("button", { name: "删除 Worker" }).click();
+  await projectFolder.getByRole("button", { name: "删除 Worker" }).click();
   await expect(page.locator(".folder-row").filter({ hasText: "project" }).locator(".terminal-row")).toHaveCount(0);
 });
 
@@ -413,8 +417,10 @@ test("can open settings and show file paths", async ({ page }) => {
   await page.getByRole("button", { name: "设置" }).click();
 
   const settingsPage = page.locator(".settings-page");
-  await expect(settingsPage.getByText("模型配置")).toBeVisible();
+  await expect(settingsPage.getByRole("heading", { name: "Claude Code模型配置" })).toBeVisible();
   await expect(settingsPage.locator(".preset-row").first()).toContainText("Official");
+
+  await settingsPage.getByRole("button", { name: "基本信息" }).click();
   await expect(settingsPage.getByText("0.1.4")).toBeVisible();
   await expect(settingsPage.getByText("jinzoutu/josh")).toBeVisible();
   await expect(settingsPage.getByRole("button", { name: "检查新版本" })).toBeDisabled();
@@ -441,6 +447,7 @@ test("can switch interface language from settings", async ({ page }) => {
   await page.getByRole("button", { name: "设置" }).click();
 
   const settingsPage = page.locator(".settings-page");
+  await settingsPage.getByRole("button", { name: "外观" }).click();
   await settingsPage.getByRole("button", { name: "English" }).click();
 
   await expect(page.getByRole("button", { name: "Settings" })).toBeVisible();
@@ -449,6 +456,7 @@ test("can switch interface language from settings", async ({ page }) => {
 
 test("can switch appearance theme from settings", async ({ page }) => {
   await page.getByRole("button", { name: "设置" }).click();
+  await page.locator(".settings-page").getByRole("button", { name: "外观" }).click();
 
   await page.getByRole("button", { name: "主题: 白色" }).click();
 
@@ -534,6 +542,7 @@ test("settings shows update action when a downloaded release is ready", async ({
 
   await page.getByRole("button", { name: "设置" }).click();
   const settingsPage = page.locator(".settings-page");
+  await settingsPage.getByRole("button", { name: "基本信息" }).click();
   await expect(settingsPage.getByRole("button", { name: "立即更新" })).toBeVisible();
   await settingsPage.getByRole("button", { name: "立即更新" }).click();
   await expect.poll(() => page.evaluate(() => window.__installClicked)).toBe(true);
