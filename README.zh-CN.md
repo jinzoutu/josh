@@ -13,6 +13,7 @@ JOSH 是一个给 Claude Code 用的小型桌面切换器，用来管理模型�
   - `x64` 对应 Intel Mac
 - 打开 JOSH，选择想要启用的预设
 - 如果界面提示没有安装 Claude Code，请先安装并启动一次 Claude Code
+- 安装包暂未签名，第一次打开时 macOS 可能会拦截：在访达里右键 JOSH 选择**打开**，或到**系统设置 > 隐私与安全性**里允许
 
 ## 它能做什么
 
@@ -20,12 +21,15 @@ JOSH 是一个给 Claude Code 用的小型桌面切换器，用来管理模型�
 - 一键切换当前使用的 Claude Code 模型
 - 内置 `Official` 预设，随时回到空 `env`
 - 保留 `settings.json` 其他内容不变，只替换 `env`
+- 同时可以切换 Codex CLI 的模型和推理强度（`~/.codex/config.toml`）
+- 内置终端面板：按项目文件夹管理多个本地终端，支持单窗、分栏、上下、网格布局，切换后可以直接在里面重启 Claude Code
 - 本地没装 Claude Code 时，界面会直接提示先安装
 - 支持中英文界面切换
 
 ## 存储位置
 
 - Claude Code 配置：`~/.claude/settings.json`
+- Codex 配置：`~/.codex/config.toml`
 - 预设文件：`~/.josh/presets.json`
 - 备份目录：`~/.josh/backups`
 
